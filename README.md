@@ -4,7 +4,7 @@
 
 **[下载 Windows x64 安装包 · v0.3.0 Beta · 203 MiB](https://github.com/dyydsb250-hash/YiXiaoChuang-Downloads/releases/download/v0.3.0-beta/YiXiaoChuang-Setup-x64-v0.3.0.exe)**　｜　[版本说明](https://github.com/dyydsb250-hash/YiXiaoChuang-Downloads/releases/tag/v0.3.0-beta)　｜　[反馈问题](https://github.com/dyydsb250-hash/YiXiaoChuang-Downloads/issues)
 
-适用于 Windows 10 / 11 x64，无需安装 Python、注册账号或填写 API Key。此测试版未签名，Windows 可能提示未知发布者。请核对 [SHA-256](SHA256SUMS.txt)。GitHub 自动生成的 Source code 压缩包只含下载页资料，请选择 **YiXiaoChuang-Setup-x64-v0.3.0.exe**。
+适用于 Windows 10 / 11 x64，无需安装 Python、注册账号或填写 API Key。此测试版未签名，Windows 可能提示未知发布者。请核对 [SHA-256](SHA256SUMS.txt)。直接安装请在 Releases 中选择 **YiXiaoChuang-Setup-x64-v0.3.0.exe**。
 
 ## 第一次翻译
 
@@ -33,3 +33,22 @@
 若主动开启 MyMemory，符合条件的原文会发送给该服务，服务商可能长期保存并与合作方共享。匿名额度为每天 5,000 字符，每次限单段 500 字节。请勿在线提交敏感内容。[服务条款](https://mymemory.translated.net/terms-and-conditions) · [使用限制](https://mymemory.translated.net/doc/usagelimits.php)
 
 [第三方组件与对应源码](NOTICES.md) · [反馈时请移除私人文本和本机路径](https://github.com/dyydsb250-hash/YiXiaoChuang-Downloads/issues)
+
+
+## 源码与构建
+
+本仓库同时提供应用源码和 Windows 安装包。旧版标签保留发布时的下载说明。要查看 0.3.0 的 Python 源码，请使用 main 分支。
+
+Windows x64 本机验证环境为 Python 3.13.9、PySide6 6.9.2。按 [models.json](models.json) 中的官方链接下载中英双向模型，在项目根目录分别保存为 en_zh.argosmodel 和 zh_en.argosmodel。打包前将 Inno Setup 7.1.1 及简体中文语言文件放入 .inno 目录。
+
+```powershell
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install --no-deps -r requirements.lock
+.venv\Scripts\python.exe models.py en_zh zh_en
+.venv\Scripts\python.exe scripts/bundle.py
+.venv\Scripts\python.exe -m pytest -q tests
+.venv\Scripts\python.exe main.py
+.\scripts\build.ps1
+```
+
+安装包输出到 dist。日、韩模型可选，未安装时相应测试会跳过。依赖和模型许可见 [第三方说明](THIRD_PARTY_NOTICES.md)。

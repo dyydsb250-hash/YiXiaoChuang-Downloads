@@ -1,0 +1,26 @@
+{
+  "zh_en": {
+    "version": "1.9",
+    "url": "https://argos-net.com/v1/translate-zh_en-1_9.argosmodel",
+    "bytes": 74481402,
+    "sha256": "62e7af5a3a48b530e47b7b3e5c78c2de79073ecd815750d2bf3ab35b4a67da2d"
+  },
+  "en_zh": {
+    "version": "1.9",
+    "url": "https://argos-net.com/v1/translate-en_zh-1_9.argosmodel",
+    "bytes": 70743021,
+    "sha256": "433e7c4f034d87fbe2353161e05f18646d7999452f801a4e1f0378522b9850ab"
+  },
+  "en_ja": {
+    "version": "1.1",
+    "url": "https://argos-net.com/v1/translate-en_ja-1_1.argosmodel",
+    "bytes": 120470284,
+    "sha256": "16300cc4eaa85320520cabcf433b63d01be40ef6966251de72043a083408f716"
+  },
+  "en_ko": {
+    "version": "1.1",
+    "url": "https://argos-net.com/v1/translate-en_ko-1_1.argosmodel",
+    "bytes": 120789009,
+    "sha256": "e03d8e65e6d44525ec5808c3409fcf8728c76c2c76925372b6d3dc3278de17fc"
+  }
+}
